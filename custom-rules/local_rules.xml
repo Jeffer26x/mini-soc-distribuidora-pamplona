@@ -1,0 +1,25 @@
+<group name="custom_soc">
+
+  <!-- Regla 1: Fuerza bruta SSH -->
+  <rule id="100001" level="10" frequency="5" timeframe="60">
+    <if_matched_sid>5760</if_matched_sid>
+    <description>Ataque de fuerza bruta SSH detectado - Distribuidora Pamplona</description>
+    <group>authentication_failures,pci_dss_10.2.4,pci_dss_10.2.5</group>
+  </rule>
+
+  <!-- Regla 2: Escaneo de puertos Nmap -->
+  <rule id="100002" level="8">
+    <if_sid>40101</if_sid>
+    <description>Escaneo de red detectado - posible reconocimiento Nmap</description>
+    <group>network_scan,recon</group>
+  </rule>
+
+  <!-- Regla 3: Ataque web SQLi/XSS -->
+  <rule id="100003" level="10">
+    <if_sid>31100,31101</if_sid>
+    <regex>select|union|script|alert|DROP|INSERT</regex>
+    <description>Posible ataque web SQLi o XSS detectado contra servidor web</description>
+    <group>web_attack,pci_dss_6.5.1</group>
+  </rule>
+
+</group>
